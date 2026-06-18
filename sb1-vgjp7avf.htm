@@ -1,0 +1,788 @@
+<!DOCTYPE html><html lang="en" data-theme="dark" data-theme-option="dark"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><script>(function setMinViewport() {
+  const MIN_WIDTH = 360;
+  const meta = document.querySelector('meta[name="viewport"]');
+
+  if (!meta) {
+    return;
+  }
+
+  function update() {
+    /**
+     * Never let the layout drop below the min width: on narrower screens the
+     * browser scales the page down to fit instead of reflowing or scrolling.
+     */
+    const width = Math.max(window.screen.width, MIN_WIDTH);
+    meta.setAttribute('content', 'width=' + width);
+  }
+
+  update();
+  window.addEventListener('resize', update);
+  window.addEventListener('orientationchange', update);
+})();
+</script><title>Cyber Security Agency Website - Bolt.new</title><meta name="description" content="Starter project for Node.js, a JavaScript runtime built on Chrome&#x27;s V8 JavaScript engine."/><meta property="og:type" content="object"/><meta property="og:site_name" content="bolt.new"/><meta property="og:title" content="Cyber Security Agency Website - Bolt.new"/><meta property="og:description" content="Starter project for Node.js, a JavaScript runtime built on Chrome&#x27;s V8 JavaScript engine."/><meta property="og:image" content="https://social-img.staticblitz.com/bolt-projects/sb1-vgjp7avf"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Cyber Security Agency Website - Bolt.new"/><meta name="twitter:description" content="Starter project for Node.js, a JavaScript runtime built on Chrome&#x27;s V8 JavaScript engine."/><meta name="twitter:image" content="https://social-img.staticblitz.com/bolt-projects/sb1-vgjp7avf"/><meta name="twitter:site" content="@StackBlitz"/><meta name="bolt-version" content="18df78c"/><script>(function detectTheme() {
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  globalThis.prefersDark = prefersDark;
+
+  const themeOption = document.documentElement.getAttribute('data-theme-option');
+
+  if (themeOption === 'system') {
+    document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+  }
+})();
+</script><link rel="stylesheet" href="/assets/root-D3fkcJOk.css"/><link rel="stylesheet" href="/assets/Empty-scVdpVyl.css"/><link rel="stylesheet" href="/assets/LightRaysCloud-_RGYDnNX.css"/><link rel="stylesheet" href="/assets/LightRays-apN2LHcc.css"/><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"/><link rel="icon" href="/static/favicon-48x48.png" type="image/png" sizes="48x48"/><link rel="icon" href="/static/favicon-96x96.png" type="image/png" sizes="96x96"/><link rel="icon" href="/static/favicon-192x192.png" type="image/png" sizes="192x192"/><link rel="apple-touch-icon" href="/static/apple-touch-icon.png" sizes="180x180"/><link rel="stylesheet" href="/assets/tailwind-compat-DeJTMLhw.css"/><link rel="stylesheet" href="/assets/index-B5W4K1Xe.css"/><link rel="stylesheet" href="/assets/xterm-LZoznX6r.css"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="preload" href="/static/fonts/inter-display-semibold.woff2" as="font" type="font/woff2" crossorigin="anonymous"/><link rel="preload" href="/static/fonts/inter-display-bold.woff2" as="font" type="font/woff2" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"/><link rel="stylesheet" href="/static/fonts/fonts.css"/><link rel="stylesheet" href="/assets/Chat-0qepX-_1.css"/><link rel="stylesheet" href="/assets/Markdown-D4TtTTqj.css"/><link rel="stylesheet" href="/assets/Prompt-BAuldNfg.css"/><script>(function createWorkaroundGlobal() {
+  /**
+   * A bug in wrangler injects a __name call in these script tags.
+   *
+   * @see https://github.com/cloudflare/workers-sdk/issues/7107#issuecomment-2454829854
+   */
+  window['__' + 'name'] = () => {
+    // noop
+  };
+})();
+</script><script>// prevent modifications to the DOM until hydration is finished
+(function blockDOMMutations() {
+  const observer = new MutationObserver((mutations) => {
+    observer.disconnect();
+
+    // we iterate backwards so that the oldValue is always correct by the end, in the case of simultaneous changes
+    mutations.reverse().forEach((mutation) => {
+      if (mutation.type === 'childList') {
+        mutation.addedNodes.forEach((node) => {
+          /**
+           * Modifications to the head do not affect hydration (vite uses this for HMR styles).
+           *
+           * Nodes added as children of the body do not affect hydration (WebContainer uses this for the iframe).
+           */
+          if ([document.head, document.body, document.documentElement].includes(node.parentNode)) {
+            return;
+          }
+
+          if (node.parentNode) {
+            node.parentNode.removeChild(node);
+          }
+        });
+
+        mutation.removedNodes.forEach((node) => {
+          if (mutation.previousSibling) {
+            mutation.target.insertBefore(node, mutation.previousSibling.nextSibling);
+          } else if (mutation.target) {
+            mutation.target.appendChild(node);
+          }
+        });
+      }
+
+      if (mutation.type === 'attributes') {
+        const { target, attributeName, oldValue } = mutation;
+
+        if (attributeName) {
+          if (oldValue === null) {
+            target.removeAttribute(attributeName);
+          } else {
+            target.setAttribute(attributeName, oldValue);
+          }
+        }
+      }
+
+      if (mutation.type === 'characterData') {
+        mutation.target.data = mutation.oldValue ?? '';
+      }
+    });
+
+    observe();
+  });
+
+  function observe() {
+    observer.observe(document, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeOldValue: true,
+      characterData: true,
+      characterDataOldValue: true,
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', observe);
+
+  window.__allowDOMMutations = () => {
+    observer.disconnect();
+    window.__loadingPrompt = document.querySelector('textarea')?.value;
+  };
+})();
+</script></head><body class="bg-bolt-ds-proj-bg"><div id="root" class="w-full h-full"><div class="flex size-full"><div class="size-full flex flex-col"><div class="size-full flex flex-col border-bolt-ds-borderOutline light:bg-bolt-ds-surface"><!--$--><div role="status" aria-label="Loading" class="fixed inset-0 flex items-center justify-center bg-bolt-ds-surfaceOne"><div class="i-bolt:logos-bolt-b size-16 text-bolt-ds-textTertiary opacity-50 animate-pulse"></div></div><!--/$--></div></div></div><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section></div><script>((STORAGE_KEY3, restoreKey) => {
+    if (!window.history.state || !window.history.state.key) {
+      let key2 = Math.random().toString(32).slice(2);
+      window.history.replaceState({
+        key: key2
+      }, "");
+    }
+    try {
+      let positions = JSON.parse(sessionStorage.getItem(STORAGE_KEY3) || "{}");
+      let storedY = positions[restoreKey || window.history.state.key];
+      if (typeof storedY === "number") {
+        window.scrollTo(0, storedY);
+      }
+    } catch (error7) {
+      console.error(error7);
+      sessionStorage.removeItem(STORAGE_KEY3);
+    }
+  })("positions", null)</script><link rel="modulepreload" href="/assets/entry.client-BdbfD7g1.js"/><link rel="modulepreload" href="/assets/jsx-runtime-CFWRfErL.js"/><link rel="modulepreload" href="/assets/index-DLcJoLOL.js"/><link rel="modulepreload" href="/assets/index-cwPVsXO3.js"/><link rel="modulepreload" href="/assets/constants-BEDvBZ0V.js"/><link rel="modulepreload" href="/assets/sentry.client-DVsM2CdU.js"/><link rel="modulepreload" href="/assets/exports-BCP6fVPW.js"/><link rel="modulepreload" href="/assets/performance-gz6m2z_9.js"/><link rel="modulepreload" href="/assets/breadcrumbs-DQS5Of8J.js"/><link rel="modulepreload" href="/assets/node-CS_RkZHa.js"/><link rel="modulepreload" href="/assets/index-DdpR3sCw.js"/><link rel="modulepreload" href="/assets/components-hhw7EuFb.js"/><link rel="modulepreload" href="/assets/index-CvgSAcSP.js"/><link rel="modulepreload" href="/assets/Toast-Bp-YgEYM.js"/><link rel="modulepreload" href="/assets/Empty-DAR4OtNB.js"/><link rel="modulepreload" href="/assets/index-Pq7_krV7.js"/><link rel="modulepreload" href="/assets/stripIndents-CUnacsa5.js"/><link rel="modulepreload" href="/assets/compare-Br3z3FUS-BEBjJ6tw.js"/><link rel="modulepreload" href="/assets/client-only-DKBa6cAx.js"/><link rel="modulepreload" href="/assets/analytics-B2FID-jr.js"/><link rel="modulepreload" href="/assets/ErrorBoundary-CNKh_c0Q.js"/><link rel="modulepreload" href="/assets/growthbook-BdSpEPhz.js"/><link rel="modulepreload" href="/assets/theme-DIf39niU.js"/><link rel="modulepreload" href="/assets/index-Dj5KAfqk.js"/><link rel="modulepreload" href="/assets/login-DIPe9fnX.js"/><link rel="modulepreload" href="/assets/settings-C1r49Wqr.js"/><link rel="modulepreload" href="/assets/Alert-BD8xBNqV.js"/><link rel="modulepreload" href="/assets/preload-helper-TATK0ezB.js"/><link rel="modulepreload" href="/assets/queryClient-a88O_bT-.js"/><link rel="modulepreload" href="/assets/QueryClientProvider-Cd6qfU3S.js"/><link rel="modulepreload" href="/assets/urls-6rfb9Sza.js"/><link rel="modulepreload" href="/assets/bundle-mjs-CSUydQeb.js"/><link rel="modulepreload" href="/assets/index-C5y56aSC.js"/><link rel="modulepreload" href="/assets/Header-C22NhbbM.js"/><link rel="modulepreload" href="/assets/config-Cqt2WUnv.js"/><link rel="modulepreload" href="/assets/classNames-CJx284j8.js"/><link rel="modulepreload" href="/assets/Logo-Dbppg3sF.js"/><link rel="modulepreload" href="/assets/Link-BkDH_qNQ.js"/><link rel="modulepreload" href="/assets/Avatar-DVmBm19S.js"/><link rel="modulepreload" href="/assets/index-lSkQ2exX.js"/><link rel="modulepreload" href="/assets/ai-CG4nNVTR.js"/><link rel="modulepreload" href="/assets/index-D519hESH.js"/><link rel="modulepreload" href="/assets/invariant-Doph3bwH.js"/><link rel="modulepreload" href="/assets/chat-started-CtuvxLx2.js"/><link rel="modulepreload" href="/assets/util-Lgz8Zzrb.js"/><link rel="modulepreload" href="/assets/url-WgB5W7N3.js"/><link rel="modulepreload" href="/assets/index-CVMB6G0E.js"/><link rel="modulepreload" href="/assets/path-CCr4ODeI.js"/><link rel="modulepreload" href="/assets/download-ImbiDP3B.js"/><link rel="modulepreload" href="/assets/BaseMenuDropdown-CF10OPCF.js"/><link rel="modulepreload" href="/assets/useProjectRename-CHtLO2JO.js"/><link rel="modulepreload" href="/assets/animationVariants-FAlk-Sen.js"/><link rel="modulepreload" href="/assets/easings-BJhdElVi.js"/><link rel="modulepreload" href="/assets/LazyLoadWrapper-D13mCo5d.js"/><link rel="modulepreload" href="/assets/LightRays.client-BUGATbWH.js"/><link rel="modulepreload" href="/assets/LightRaysCore-Dj-PAwOH.js"/><link rel="modulepreload" href="/assets/LightRays.module-BsJYK1KB.js"/><link rel="modulepreload" href="/assets/LightRaysCloud-Bh2RowY5.js"/><link rel="modulepreload" href="/assets/LoadingDots-DcPyepct.js"/><link rel="modulepreload" href="/assets/oauth-DY84KNt7.js"/><link rel="modulepreload" href="/assets/query-CZtwCbwe.js"/><link rel="modulepreload" href="/assets/mutation-lnCTZEaI.js"/><link rel="modulepreload" href="/assets/infiniteQueryBehavior-Csbvatht.js"/><link rel="modulepreload" href="/assets/root-BkzzggBD.js"/><link rel="modulepreload" href="/assets/AgentSwitchDialog-DuTFPxgu.js"/><link rel="modulepreload" href="/assets/organizations-DbHQ9ocx.js"/><link rel="modulepreload" href="/assets/useChatAgent-BFoqHtpd.js"/><link rel="modulepreload" href="/assets/MembersTable-FuOSxvSD.js"/><link rel="modulepreload" href="/assets/designSystemStepper-Bl5Q-QJo.js"/><link rel="modulepreload" href="/assets/persistentBanner-Do5ya4ep.js"/><link rel="modulepreload" href="/assets/team-qvdcqCHy.js"/><link rel="modulepreload" href="/assets/withSpinner-DYn_OsYa.js"/><link rel="modulepreload" href="/assets/confetti-BbEyDC1F.js"/><link rel="modulepreload" href="/assets/Skeletons-DcNbRBZy.js"/><link rel="modulepreload" href="/assets/useDesignSystemDraft-BuixKI2s.js"/><link rel="modulepreload" href="/assets/useDesignSystems-Cw-Z_wXZ.js"/><link rel="modulepreload" href="/assets/DeleteChatDialogContent-BSBkO5-p.js"/><link rel="modulepreload" href="/assets/TransferProjectDialogContent-BBSm4DZY.js"/><link rel="modulepreload" href="/assets/IntervalSelector-DvujSow3.js"/><link rel="modulepreload" href="/assets/tokens-stats-YejcObmr.js"/><link rel="modulepreload" href="/assets/menu-DKEDT3Os.js"/><link rel="modulepreload" href="/assets/useQuery--rY_0znH.js"/><link rel="modulepreload" href="/assets/StripeLogo-DsAiD13h.js"/><link rel="modulepreload" href="/assets/queryOptions-Bc9ceYwf.js"/><link rel="modulepreload" href="/assets/format-Do8YnZ7K.js"/><link rel="modulepreload" href="/assets/organizations-BO3IHv5d.js"/><link rel="modulepreload" href="/assets/IndexLayout-BznprY87.js"/><link rel="modulepreload" href="/assets/meta-W5i63Bdy.js"/><link rel="modulepreload" href="/assets/agent-BsRRlf3f.js"/><link rel="modulepreload" href="/assets/SearchInput-ClTfKHoP.js"/><link rel="modulepreload" href="/assets/ActionMenu-DpC3afwt.js"/><link rel="modulepreload" href="/assets/useRequestUpgrade-Br-5qLz6.js"/><link rel="modulepreload" href="/assets/AccountDisplay-DdaygoV0.js"/><link rel="modulepreload" href="/assets/Pagination-BnZoBLgO.js"/><link rel="modulepreload" href="/assets/usePaginatedData-DpE1Yhnf.js"/><link rel="modulepreload" href="/assets/openWithStackblitzAuth-D2IokOsD.js"/><link rel="modulepreload" href="/assets/confetti.module-B5ZHnF1g.js"/><link rel="modulepreload" href="/assets/useMutation-BZg5_KGV.js"/><link rel="modulepreload" href="/assets/designSystems-BUjt8vSa.js"/><link rel="modulepreload" href="/assets/mutationOptions-D_QORFmn.js"/><link rel="modulepreload" href="/assets/index-AG8YWUv_.js"/><link rel="modulepreload" href="/assets/netlify-Be27AnjZ.js"/><link rel="modulepreload" href="/assets/projects-C9hNewr1.js"/><link rel="modulepreload" href="/assets/domains-dtho2DK1.js"/><link rel="modulepreload" href="/assets/parse-domain-GtKvYNFc.js"/><link rel="modulepreload" href="/assets/AccountSelectMenu-DvqaQYA6.js"/><link rel="modulepreload" href="/assets/teamPlans-CxQ2gUEU.js"/><link rel="modulepreload" href="/assets/index-Dyz7gnX8.js"/><link rel="modulepreload" href="/assets/formatDistanceToNow-DPJK42R9.js"/><link rel="modulepreload" href="/assets/constructNow-Dxk9-Q0M.js"/><link rel="modulepreload" href="/assets/command-g3E_cfBZ.js"/><link rel="modulepreload" href="/assets/index-sqNH-NIg.js"/><link rel="modulepreload" href="/assets/use-reduced-motion-DolzjnZ9.js"/><link rel="modulepreload" href="/assets/AccountSelector.client-DEAuje9c.js"/><link rel="modulepreload" href="/assets/UpgradePlanDialogs-CwZEdirP.js"/><link rel="modulepreload" href="/assets/UpdatePlanScreenDialog-olmjLuVb.js"/><link rel="modulepreload" href="/assets/useFreeTrialVariant-dhbLBni5.js"/><link rel="modulepreload" href="/assets/useActiveOrganization-CfjppJkf.js"/><link rel="modulepreload" href="/assets/useDashboardLayout-D1ppFeWU.js"/><link rel="modulepreload" href="/assets/proctor-D7BFBcaG.js"/><link rel="modulepreload" href="/assets/init-ref-CRsIlg7O.js"/><link rel="modulepreload" href="/assets/Sheet-DU_WdUSB.js"/><link rel="modulepreload" href="/assets/subscription-BvLoGmsH.js"/><link rel="modulepreload" href="/assets/useInitializeUserStore-Zos4CZkH.js"/><link rel="modulepreload" href="/assets/token-DI-RDZmJ.js"/><link rel="modulepreload" href="/assets/_chat-CytNJxj4.js"/><link rel="modulepreload" href="/assets/Chat.client-Xivezsrg.js"/><link rel="modulepreload" href="/assets/Logs.client-D7mWAp3Z.js"/><link rel="modulepreload" href="/assets/Markdown-LH1XSzK3.js"/><link rel="modulepreload" href="/assets/prepare-body-BFHCIuXw.js"/><link rel="modulepreload" href="/assets/index-BgdSIySM.js"/><link rel="modulepreload" href="/assets/SupabaseConfigurationDialog-DYqgAXGG.js"/><link rel="modulepreload" href="/assets/deploy.client-BgDaz14K.js"/><link rel="modulepreload" href="/assets/support-Cps96KrM.js"/><link rel="modulepreload" href="/assets/csv-E-WKpby8.js"/><link rel="modulepreload" href="/assets/useApplications-L_Wx_1s_.js"/><link rel="modulepreload" href="/assets/version-history-BMXrBBXR.js"/><link rel="modulepreload" href="/assets/parseISO-B-KUyN6B.js"/><link rel="modulepreload" href="/assets/DesignSources-BTd4ZPeO.js"/><link rel="modulepreload" href="/assets/zod-BrxnJZJV.js"/><link rel="modulepreload" href="/assets/index.esm-QfJfZebs.js"/><link rel="modulepreload" href="/assets/index-BEwGaUmG.js"/><link rel="modulepreload" href="/assets/getDefaultOptions-Ba3lMGe5.js"/><link rel="modulepreload" href="/assets/TextArea-shVp_A1x.js"/><link rel="modulepreload" href="/assets/ProgressBar-BZ1W-0D3.js"/><link rel="modulepreload" href="/assets/ConfirmationDialog.client-B9o659G-.js"/><link rel="modulepreload" href="/assets/Prompt-DYIo0wph.js"/><link rel="modulepreload" href="/assets/scroll-overflow-mask-CmKwhTOv.js"/><link rel="modulepreload" href="/assets/index-BL5ZPGCz.js"/><link rel="modulepreload" href="/assets/useSelectedDesignSystem-CCInGYaY.js"/><link rel="modulepreload" href="/assets/mcp-known-servers-BH8pN8vC.js"/><link rel="modulepreload" href="/assets/mcp-CbL7jnW1.js"/><link rel="modulepreload" href="/assets/selectors-BExrUoR2.js"/><link rel="modulepreload" href="/assets/store-vLQ96HfR.js"/><link rel="modulepreload" href="/assets/ConnectToFigmaDialog-CrWElBGq.js"/><link rel="modulepreload" href="/assets/useEnsureSkillsLoaded-C6qhDdwP.js"/><link rel="modulepreload" href="/assets/skills-BcJPk8iw.js"/><link rel="modulepreload" href="/assets/stripe-Clx8L9vB.js"/><link rel="modulepreload" href="/assets/useTokenRefresh-C7GWsRps.js"/><link rel="modulepreload" href="/assets/DiscordSupportModal-Ufkn8qtE.js"/><link rel="modulepreload" href="/assets/utils-BzHXwZtX.js"/><link rel="modulepreload" href="/assets/useTrackOnMount-DVr6sIyD.js"/><link rel="modulepreload" href="/assets/differenceInDays-CNqSo6zN.js"/><link rel="modulepreload" href="/assets/isYesterday-DsuWjGwd.js"/><link rel="modulepreload" href="/assets/addDays-LNG2WNQu.js"/><link rel="modulepreload" href="/assets/useDuplicateProject.client-DpQ4HLpA.js"/><link rel="modulepreload" href="/assets/sso-Csnt6ewp.js"/><link rel="modulepreload" href="/assets/AllProjects-SGFYX_Lu.js"/><link rel="modulepreload" href="/assets/FiltersBar-Dc6t-y5b.js"/><link rel="modulepreload" href="/assets/useProjectsOwnerContext-CzU6XDCc.js"/><link rel="modulepreload" href="/assets/RecentProjects-nJzU_V4l.js"/><link rel="modulepreload" href="/assets/useMediaQuery-DHIhoNDC.js"/><link rel="modulepreload" href="/assets/detectBrowser-DHyNj5nQ.js"/><link rel="modulepreload" href="/assets/index.browser-BY1DspcP.js"/><link rel="modulepreload" href="/assets/sheetNavigation-DKHiqvdz.js"/><link rel="modulepreload" href="/assets/chart-2XlDbnNn.js"/><link rel="modulepreload" href="/assets/client-error-B03JStIJ.js"/><link rel="modulepreload" href="/assets/theme-DzLoyN4o.js"/><link rel="modulepreload" href="/assets/unpublish-project-CYfmZMjp.js"/><link rel="modulepreload" href="/assets/teamTemplates-CUDySbL_.js"/><link rel="modulepreload" href="/assets/organizationMembers-6xnc2iYd.js"/><link rel="modulepreload" href="/assets/useInfiniteQuery-ByYR6g3L.js"/><link rel="modulepreload" href="/assets/index-BqR2O37o.js"/><link rel="modulepreload" href="/assets/mcp-oauth-listener-CieQvsB9.js"/><link rel="modulepreload" href="/assets/usePaymentIntentStatusMessage-oJmXPsS5.js"/><link rel="modulepreload" href="/assets/UpgradeLink-BXqFIB0_.js"/><link rel="modulepreload" href="/assets/_chat.~._slug-CtzIKApw.js"/><link rel="modulepreload" href="/assets/_chat.~._slug._index-DqGrKquK.js"/><script>window.__remixContext = {"basename":"/","future":{"v3_fetcherPersist":true,"v3_relativeSplatPath":true,"v3_throwAbortReason":true,"v3_routeConfig":false,"v3_singleFetch":true,"v3_lazyRouteDiscovery":true,"unstable_optimizeDeps":false},"isSpaMode":false};window.__remixContext.stream = new ReadableStream({start(controller){window.__remixContext.streamController = controller;}}).pipeThrough(new TextEncoderStream());</script><script type="module" async="">;
+import * as route0 from "/assets/root-BkzzggBD.js";
+import * as route1 from "/assets/_chat-CytNJxj4.js";
+import * as route2 from "/assets/_chat.~._slug-CtzIKApw.js";
+import * as route3 from "/assets/_chat.~._slug._index-DqGrKquK.js";
+window.__remixManifest = {
+  "entry": {
+    "module": "/assets/entry.client-BdbfD7g1.js",
+    "imports": [
+      "/assets/jsx-runtime-CFWRfErL.js",
+      "/assets/index-DLcJoLOL.js",
+      "/assets/index-cwPVsXO3.js",
+      "/assets/constants-BEDvBZ0V.js",
+      "/assets/sentry.client-DVsM2CdU.js",
+      "/assets/exports-BCP6fVPW.js",
+      "/assets/performance-gz6m2z_9.js",
+      "/assets/breadcrumbs-DQS5Of8J.js",
+      "/assets/node-CS_RkZHa.js",
+      "/assets/index-DdpR3sCw.js",
+      "/assets/components-hhw7EuFb.js",
+      "/assets/index-CvgSAcSP.js"
+    ],
+    "css": []
+  },
+  "routes": {
+    "root": {
+      "id": "root",
+      "path": "",
+      "hasAction": false,
+      "hasLoader": true,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasErrorBoundary": true,
+      "module": "/assets/root-BkzzggBD.js",
+      "imports": [
+        "/assets/jsx-runtime-CFWRfErL.js",
+        "/assets/index-DLcJoLOL.js",
+        "/assets/index-cwPVsXO3.js",
+        "/assets/constants-BEDvBZ0V.js",
+        "/assets/sentry.client-DVsM2CdU.js",
+        "/assets/exports-BCP6fVPW.js",
+        "/assets/performance-gz6m2z_9.js",
+        "/assets/breadcrumbs-DQS5Of8J.js",
+        "/assets/node-CS_RkZHa.js",
+        "/assets/index-DdpR3sCw.js",
+        "/assets/components-hhw7EuFb.js",
+        "/assets/index-CvgSAcSP.js",
+        "/assets/Toast-Bp-YgEYM.js",
+        "/assets/Empty-DAR4OtNB.js",
+        "/assets/index-Pq7_krV7.js",
+        "/assets/stripIndents-CUnacsa5.js",
+        "/assets/compare-Br3z3FUS-BEBjJ6tw.js",
+        "/assets/client-only-DKBa6cAx.js",
+        "/assets/analytics-B2FID-jr.js",
+        "/assets/ErrorBoundary-CNKh_c0Q.js",
+        "/assets/growthbook-BdSpEPhz.js",
+        "/assets/theme-DIf39niU.js",
+        "/assets/index-Dj5KAfqk.js",
+        "/assets/login-DIPe9fnX.js",
+        "/assets/settings-C1r49Wqr.js",
+        "/assets/Alert-BD8xBNqV.js",
+        "/assets/preload-helper-TATK0ezB.js",
+        "/assets/queryClient-a88O_bT-.js",
+        "/assets/QueryClientProvider-Cd6qfU3S.js",
+        "/assets/urls-6rfb9Sza.js",
+        "/assets/bundle-mjs-CSUydQeb.js",
+        "/assets/index-C5y56aSC.js",
+        "/assets/Header-C22NhbbM.js",
+        "/assets/config-Cqt2WUnv.js",
+        "/assets/classNames-CJx284j8.js",
+        "/assets/Logo-Dbppg3sF.js",
+        "/assets/Link-BkDH_qNQ.js",
+        "/assets/Avatar-DVmBm19S.js",
+        "/assets/index-lSkQ2exX.js",
+        "/assets/ai-CG4nNVTR.js",
+        "/assets/index-D519hESH.js",
+        "/assets/invariant-Doph3bwH.js",
+        "/assets/chat-started-CtuvxLx2.js",
+        "/assets/util-Lgz8Zzrb.js",
+        "/assets/url-WgB5W7N3.js",
+        "/assets/index-CVMB6G0E.js",
+        "/assets/path-CCr4ODeI.js",
+        "/assets/download-ImbiDP3B.js",
+        "/assets/BaseMenuDropdown-CF10OPCF.js",
+        "/assets/useProjectRename-CHtLO2JO.js",
+        "/assets/animationVariants-FAlk-Sen.js",
+        "/assets/easings-BJhdElVi.js",
+        "/assets/LazyLoadWrapper-D13mCo5d.js",
+        "/assets/LightRays.client-BUGATbWH.js",
+        "/assets/LightRaysCore-Dj-PAwOH.js",
+        "/assets/LightRays.module-BsJYK1KB.js",
+        "/assets/LightRaysCloud-Bh2RowY5.js",
+        "/assets/LoadingDots-DcPyepct.js",
+        "/assets/oauth-DY84KNt7.js",
+        "/assets/query-CZtwCbwe.js",
+        "/assets/mutation-lnCTZEaI.js",
+        "/assets/infiniteQueryBehavior-Csbvatht.js"
+      ],
+      "css": [
+        "/assets/root-D3fkcJOk.css",
+        "/assets/Empty-scVdpVyl.css",
+        "/assets/LightRaysCloud-_RGYDnNX.css",
+        "/assets/LightRays-apN2LHcc.css"
+      ]
+    },
+    "routes/_chat": {
+      "id": "routes/_chat",
+      "parentId": "root",
+      "hasAction": false,
+      "hasLoader": true,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasErrorBoundary": false,
+      "module": "/assets/_chat-CytNJxj4.js",
+      "imports": [
+        "/assets/preload-helper-TATK0ezB.js",
+        "/assets/jsx-runtime-CFWRfErL.js",
+        "/assets/index-Pq7_krV7.js",
+        "/assets/index-DLcJoLOL.js",
+        "/assets/client-only-DKBa6cAx.js",
+        "/assets/Empty-DAR4OtNB.js",
+        "/assets/AgentSwitchDialog-DuTFPxgu.js",
+        "/assets/index-Dj5KAfqk.js",
+        "/assets/Toast-Bp-YgEYM.js",
+        "/assets/organizations-DbHQ9ocx.js",
+        "/assets/constants-BEDvBZ0V.js",
+        "/assets/useChatAgent-BFoqHtpd.js",
+        "/assets/MembersTable-FuOSxvSD.js",
+        "/assets/designSystemStepper-Bl5Q-QJo.js",
+        "/assets/persistentBanner-Do5ya4ep.js",
+        "/assets/team-qvdcqCHy.js",
+        "/assets/classNames-CJx284j8.js",
+        "/assets/withSpinner-DYn_OsYa.js",
+        "/assets/components-hhw7EuFb.js",
+        "/assets/analytics-B2FID-jr.js",
+        "/assets/settings-C1r49Wqr.js",
+        "/assets/confetti-BbEyDC1F.js",
+        "/assets/Alert-BD8xBNqV.js",
+        "/assets/Skeletons-DcNbRBZy.js",
+        "/assets/useDesignSystemDraft-BuixKI2s.js",
+        "/assets/useDesignSystems-Cw-Z_wXZ.js",
+        "/assets/DeleteChatDialogContent-BSBkO5-p.js",
+        "/assets/TransferProjectDialogContent-BBSm4DZY.js",
+        "/assets/IntervalSelector-DvujSow3.js",
+        "/assets/config-Cqt2WUnv.js",
+        "/assets/tokens-stats-YejcObmr.js",
+        "/assets/menu-DKEDT3Os.js",
+        "/assets/useQuery--rY_0znH.js",
+        "/assets/StripeLogo-DsAiD13h.js",
+        "/assets/index-lSkQ2exX.js",
+        "/assets/queryOptions-Bc9ceYwf.js",
+        "/assets/format-Do8YnZ7K.js",
+        "/assets/organizations-BO3IHv5d.js",
+        "/assets/index-DdpR3sCw.js",
+        "/assets/LazyLoadWrapper-D13mCo5d.js",
+        "/assets/IndexLayout-BznprY87.js",
+        "/assets/urls-6rfb9Sza.js",
+        "/assets/meta-W5i63Bdy.js",
+        "/assets/index-cwPVsXO3.js",
+        "/assets/bundle-mjs-CSUydQeb.js",
+        "/assets/invariant-Doph3bwH.js",
+        "/assets/index-D519hESH.js",
+        "/assets/sentry.client-DVsM2CdU.js",
+        "/assets/exports-BCP6fVPW.js",
+        "/assets/index-CvgSAcSP.js",
+        "/assets/chat-started-CtuvxLx2.js",
+        "/assets/util-Lgz8Zzrb.js",
+        "/assets/url-WgB5W7N3.js",
+        "/assets/index-CVMB6G0E.js",
+        "/assets/agent-BsRRlf3f.js",
+        "/assets/SearchInput-ClTfKHoP.js",
+        "/assets/ActionMenu-DpC3afwt.js",
+        "/assets/useRequestUpgrade-Br-5qLz6.js",
+        "/assets/AccountDisplay-DdaygoV0.js",
+        "/assets/Avatar-DVmBm19S.js",
+        "/assets/Pagination-BnZoBLgO.js",
+        "/assets/usePaginatedData-DpE1Yhnf.js",
+        "/assets/openWithStackblitzAuth-D2IokOsD.js",
+        "/assets/index-C5y56aSC.js",
+        "/assets/confetti.module-B5ZHnF1g.js",
+        "/assets/QueryClientProvider-Cd6qfU3S.js",
+        "/assets/useMutation-BZg5_KGV.js",
+        "/assets/mutation-lnCTZEaI.js",
+        "/assets/designSystems-BUjt8vSa.js",
+        "/assets/mutationOptions-D_QORFmn.js",
+        "/assets/index-AG8YWUv_.js",
+        "/assets/LoadingDots-DcPyepct.js",
+        "/assets/netlify-Be27AnjZ.js",
+        "/assets/projects-C9hNewr1.js",
+        "/assets/domains-dtho2DK1.js",
+        "/assets/parse-domain-GtKvYNFc.js",
+        "/assets/AccountSelectMenu-DvqaQYA6.js",
+        "/assets/Link-BkDH_qNQ.js",
+        "/assets/animationVariants-FAlk-Sen.js",
+        "/assets/easings-BJhdElVi.js",
+        "/assets/teamPlans-CxQ2gUEU.js",
+        "/assets/theme-DIf39niU.js",
+        "/assets/query-CZtwCbwe.js",
+        "/assets/ai-CG4nNVTR.js",
+        "/assets/path-CCr4ODeI.js",
+        "/assets/download-ImbiDP3B.js",
+        "/assets/Logo-Dbppg3sF.js",
+        "/assets/Header-C22NhbbM.js",
+        "/assets/login-DIPe9fnX.js",
+        "/assets/LightRaysCloud-Bh2RowY5.js",
+        "/assets/oauth-DY84KNt7.js",
+        "/assets/BaseMenuDropdown-CF10OPCF.js",
+        "/assets/useProjectRename-CHtLO2JO.js",
+        "/assets/index-Dyz7gnX8.js",
+        "/assets/formatDistanceToNow-DPJK42R9.js",
+        "/assets/constructNow-Dxk9-Q0M.js",
+        "/assets/command-g3E_cfBZ.js",
+        "/assets/index-sqNH-NIg.js",
+        "/assets/use-reduced-motion-DolzjnZ9.js",
+        "/assets/AccountSelector.client-DEAuje9c.js",
+        "/assets/UpgradePlanDialogs-CwZEdirP.js",
+        "/assets/UpdatePlanScreenDialog-olmjLuVb.js",
+        "/assets/useFreeTrialVariant-dhbLBni5.js",
+        "/assets/growthbook-BdSpEPhz.js",
+        "/assets/useActiveOrganization-CfjppJkf.js",
+        "/assets/useDashboardLayout-D1ppFeWU.js",
+        "/assets/proctor-D7BFBcaG.js",
+        "/assets/init-ref-CRsIlg7O.js",
+        "/assets/Sheet-DU_WdUSB.js",
+        "/assets/subscription-BvLoGmsH.js",
+        "/assets/useInitializeUserStore-Zos4CZkH.js",
+        "/assets/token-DI-RDZmJ.js"
+      ],
+      "css": [
+        "/assets/Empty-scVdpVyl.css",
+        "/assets/LightRaysCloud-_RGYDnNX.css"
+      ]
+    },
+    "routes/_chat.~.$slug": {
+      "id": "routes/_chat.~.$slug",
+      "parentId": "routes/_chat",
+      "path": "~/:slug",
+      "hasAction": false,
+      "hasLoader": true,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasErrorBoundary": false,
+      "module": "/assets/_chat.~._slug-CtzIKApw.js",
+      "imports": [
+        "/assets/jsx-runtime-CFWRfErL.js",
+        "/assets/Empty-DAR4OtNB.js",
+        "/assets/index-DLcJoLOL.js",
+        "/assets/client-only-DKBa6cAx.js",
+        "/assets/Chat.client-Xivezsrg.js",
+        "/assets/constants-BEDvBZ0V.js",
+        "/assets/useDashboardLayout-D1ppFeWU.js",
+        "/assets/Logs.client-D7mWAp3Z.js",
+        "/assets/index-lSkQ2exX.js",
+        "/assets/agent-BsRRlf3f.js",
+        "/assets/index-Dj5KAfqk.js",
+        "/assets/analytics-B2FID-jr.js",
+        "/assets/index-Pq7_krV7.js",
+        "/assets/Markdown-LH1XSzK3.js",
+        "/assets/index-DdpR3sCw.js",
+        "/assets/Toast-Bp-YgEYM.js",
+        "/assets/domains-dtho2DK1.js",
+        "/assets/prepare-body-BFHCIuXw.js",
+        "/assets/sentry.client-DVsM2CdU.js",
+        "/assets/components-hhw7EuFb.js",
+        "/assets/meta-W5i63Bdy.js",
+        "/assets/index-cwPVsXO3.js",
+        "/assets/bundle-mjs-CSUydQeb.js",
+        "/assets/index-BgdSIySM.js",
+        "/assets/index-C5y56aSC.js",
+        "/assets/index-CvgSAcSP.js",
+        "/assets/stripIndents-CUnacsa5.js",
+        "/assets/useFreeTrialVariant-dhbLBni5.js",
+        "/assets/growthbook-BdSpEPhz.js",
+        "/assets/preload-helper-TATK0ezB.js",
+        "/assets/settings-C1r49Wqr.js",
+        "/assets/index-D519hESH.js",
+        "/assets/SupabaseConfigurationDialog-DYqgAXGG.js",
+        "/assets/Alert-BD8xBNqV.js",
+        "/assets/command-g3E_cfBZ.js",
+        "/assets/index-sqNH-NIg.js",
+        "/assets/classNames-CJx284j8.js",
+        "/assets/Link-BkDH_qNQ.js",
+        "/assets/theme-DIf39niU.js",
+        "/assets/exports-BCP6fVPW.js",
+        "/assets/invariant-Doph3bwH.js",
+        "/assets/chat-started-CtuvxLx2.js",
+        "/assets/ai-CG4nNVTR.js",
+        "/assets/util-Lgz8Zzrb.js",
+        "/assets/url-WgB5W7N3.js",
+        "/assets/index-CVMB6G0E.js",
+        "/assets/path-CCr4ODeI.js",
+        "/assets/download-ImbiDP3B.js",
+        "/assets/deploy.client-BgDaz14K.js",
+        "/assets/support-Cps96KrM.js",
+        "/assets/useQuery--rY_0znH.js",
+        "/assets/QueryClientProvider-Cd6qfU3S.js",
+        "/assets/query-CZtwCbwe.js",
+        "/assets/queryOptions-Bc9ceYwf.js",
+        "/assets/useMutation-BZg5_KGV.js",
+        "/assets/mutation-lnCTZEaI.js",
+        "/assets/csv-E-WKpby8.js",
+        "/assets/useApplications-L_Wx_1s_.js",
+        "/assets/withSpinner-DYn_OsYa.js",
+        "/assets/Header-C22NhbbM.js",
+        "/assets/login-DIPe9fnX.js",
+        "/assets/LightRaysCloud-Bh2RowY5.js",
+        "/assets/urls-6rfb9Sza.js",
+        "/assets/LoadingDots-DcPyepct.js",
+        "/assets/oauth-DY84KNt7.js",
+        "/assets/config-Cqt2WUnv.js",
+        "/assets/Logo-Dbppg3sF.js",
+        "/assets/Avatar-DVmBm19S.js",
+        "/assets/BaseMenuDropdown-CF10OPCF.js",
+        "/assets/useProjectRename-CHtLO2JO.js",
+        "/assets/animationVariants-FAlk-Sen.js",
+        "/assets/easings-BJhdElVi.js",
+        "/assets/LazyLoadWrapper-D13mCo5d.js",
+        "/assets/version-history-BMXrBBXR.js",
+        "/assets/formatDistanceToNow-DPJK42R9.js",
+        "/assets/constructNow-Dxk9-Q0M.js",
+        "/assets/format-Do8YnZ7K.js",
+        "/assets/parseISO-B-KUyN6B.js",
+        "/assets/designSystemStepper-Bl5Q-QJo.js",
+        "/assets/useDesignSystemDraft-BuixKI2s.js",
+        "/assets/AccountDisplay-DdaygoV0.js",
+        "/assets/AccountSelectMenu-DvqaQYA6.js",
+        "/assets/DesignSources-BTd4ZPeO.js",
+        "/assets/zod-BrxnJZJV.js",
+        "/assets/index.esm-QfJfZebs.js",
+        "/assets/index-BEwGaUmG.js",
+        "/assets/getDefaultOptions-Ba3lMGe5.js",
+        "/assets/TextArea-shVp_A1x.js",
+        "/assets/init-ref-CRsIlg7O.js",
+        "/assets/ProgressBar-BZ1W-0D3.js",
+        "/assets/IntervalSelector-DvujSow3.js",
+        "/assets/team-qvdcqCHy.js",
+        "/assets/openWithStackblitzAuth-D2IokOsD.js",
+        "/assets/organizations-DbHQ9ocx.js",
+        "/assets/teamPlans-CxQ2gUEU.js",
+        "/assets/ActionMenu-DpC3afwt.js",
+        "/assets/confetti-BbEyDC1F.js",
+        "/assets/confetti.module-B5ZHnF1g.js",
+        "/assets/useDesignSystems-Cw-Z_wXZ.js",
+        "/assets/designSystems-BUjt8vSa.js",
+        "/assets/mutationOptions-D_QORFmn.js",
+        "/assets/index-AG8YWUv_.js",
+        "/assets/menu-DKEDT3Os.js",
+        "/assets/ConfirmationDialog.client-B9o659G-.js",
+        "/assets/Prompt-DYIo0wph.js",
+        "/assets/scroll-overflow-mask-CmKwhTOv.js",
+        "/assets/useChatAgent-BFoqHtpd.js",
+        "/assets/index-BL5ZPGCz.js",
+        "/assets/Sheet-DU_WdUSB.js",
+        "/assets/UpgradePlanDialogs-CwZEdirP.js",
+        "/assets/UpdatePlanScreenDialog-olmjLuVb.js",
+        "/assets/subscription-BvLoGmsH.js",
+        "/assets/tokens-stats-YejcObmr.js",
+        "/assets/useSelectedDesignSystem-CCInGYaY.js",
+        "/assets/mcp-known-servers-BH8pN8vC.js",
+        "/assets/mcp-CbL7jnW1.js",
+        "/assets/persistentBanner-Do5ya4ep.js",
+        "/assets/selectors-BExrUoR2.js",
+        "/assets/store-vLQ96HfR.js",
+        "/assets/ConnectToFigmaDialog-CrWElBGq.js",
+        "/assets/useEnsureSkillsLoaded-C6qhDdwP.js",
+        "/assets/skills-BcJPk8iw.js",
+        "/assets/StripeLogo-DsAiD13h.js",
+        "/assets/stripe-Clx8L9vB.js",
+        "/assets/useTokenRefresh-C7GWsRps.js",
+        "/assets/token-DI-RDZmJ.js",
+        "/assets/useActiveOrganization-CfjppJkf.js",
+        "/assets/DiscordSupportModal-Ufkn8qtE.js",
+        "/assets/AgentSwitchDialog-DuTFPxgu.js",
+        "/assets/utils-BzHXwZtX.js",
+        "/assets/useTrackOnMount-DVr6sIyD.js",
+        "/assets/compare-Br3z3FUS-BEBjJ6tw.js",
+        "/assets/SearchInput-ClTfKHoP.js",
+        "/assets/proctor-D7BFBcaG.js",
+        "/assets/use-reduced-motion-DolzjnZ9.js",
+        "/assets/differenceInDays-CNqSo6zN.js",
+        "/assets/isYesterday-DsuWjGwd.js",
+        "/assets/addDays-LNG2WNQu.js",
+        "/assets/projects-C9hNewr1.js",
+        "/assets/DeleteChatDialogContent-BSBkO5-p.js",
+        "/assets/netlify-Be27AnjZ.js",
+        "/assets/TransferProjectDialogContent-BBSm4DZY.js",
+        "/assets/useDuplicateProject.client-DpQ4HLpA.js",
+        "/assets/sso-Csnt6ewp.js",
+        "/assets/AllProjects-SGFYX_Lu.js",
+        "/assets/FiltersBar-Dc6t-y5b.js",
+        "/assets/useProjectsOwnerContext-CzU6XDCc.js",
+        "/assets/Pagination-BnZoBLgO.js",
+        "/assets/RecentProjects-nJzU_V4l.js",
+        "/assets/useMediaQuery-DHIhoNDC.js",
+        "/assets/detectBrowser-DHyNj5nQ.js",
+        "/assets/ErrorBoundary-CNKh_c0Q.js",
+        "/assets/LightRays.client-BUGATbWH.js",
+        "/assets/LightRaysCore-Dj-PAwOH.js",
+        "/assets/LightRays.module-BsJYK1KB.js",
+        "/assets/node-CS_RkZHa.js",
+        "/assets/queryClient-a88O_bT-.js",
+        "/assets/infiniteQueryBehavior-Csbvatht.js",
+        "/assets/index.browser-BY1DspcP.js",
+        "/assets/sheetNavigation-DKHiqvdz.js",
+        "/assets/usePaginatedData-DpE1Yhnf.js",
+        "/assets/chart-2XlDbnNn.js",
+        "/assets/client-error-B03JStIJ.js",
+        "/assets/theme-DzLoyN4o.js",
+        "/assets/unpublish-project-CYfmZMjp.js",
+        "/assets/teamTemplates-CUDySbL_.js",
+        "/assets/organizationMembers-6xnc2iYd.js",
+        "/assets/organizations-BO3IHv5d.js",
+        "/assets/useInfiniteQuery-ByYR6g3L.js",
+        "/assets/index-BqR2O37o.js",
+        "/assets/breadcrumbs-DQS5Of8J.js",
+        "/assets/mcp-oauth-listener-CieQvsB9.js",
+        "/assets/usePaymentIntentStatusMessage-oJmXPsS5.js",
+        "/assets/parse-domain-GtKvYNFc.js",
+        "/assets/index-Dyz7gnX8.js",
+        "/assets/UpgradeLink-BXqFIB0_.js"
+      ],
+      "css": [
+        "/assets/Empty-scVdpVyl.css",
+        "/assets/Chat-0qepX-_1.css",
+        "/assets/Markdown-D4TtTTqj.css",
+        "/assets/LightRaysCloud-_RGYDnNX.css",
+        "/assets/Prompt-BAuldNfg.css",
+        "/assets/LightRays-apN2LHcc.css"
+      ]
+    },
+    "routes/_chat.~.$slug._index": {
+      "id": "routes/_chat.~.$slug._index",
+      "parentId": "routes/_chat.~.$slug",
+      "index": true,
+      "hasAction": false,
+      "hasLoader": false,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasErrorBoundary": false,
+      "module": "/assets/_chat.~._slug._index-DqGrKquK.js",
+      "imports": [],
+      "css": []
+    },
+    "routes/_chat._index": {
+      "id": "routes/_chat._index",
+      "parentId": "routes/_chat",
+      "index": true,
+      "hasAction": false,
+      "hasLoader": false,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasErrorBoundary": false,
+      "module": "/assets/_chat._index-DrwMsCua.js",
+      "imports": [
+        "/assets/jsx-runtime-CFWRfErL.js",
+        "/assets/index-r5-Lhqph.js",
+        "/assets/client-only-DKBa6cAx.js",
+        "/assets/Chat.client-Xivezsrg.js",
+        "/assets/constants-BEDvBZ0V.js",
+        "/assets/index-DLcJoLOL.js",
+        "/assets/components-hhw7EuFb.js",
+        "/assets/index-DdpR3sCw.js",
+        "/assets/index-cwPVsXO3.js",
+        "/assets/index-Dj5KAfqk.js",
+        "/assets/preload-helper-TATK0ezB.js",
+        "/assets/settings-C1r49Wqr.js",
+        "/assets/index-D519hESH.js",
+        "/assets/analytics-B2FID-jr.js",
+        "/assets/exports-BCP6fVPW.js",
+        "/assets/index-CvgSAcSP.js",
+        "/assets/index-C5y56aSC.js",
+        "/assets/Empty-DAR4OtNB.js",
+        "/assets/bundle-mjs-CSUydQeb.js",
+        "/assets/invariant-Doph3bwH.js",
+        "/assets/sentry.client-DVsM2CdU.js",
+        "/assets/Toast-Bp-YgEYM.js",
+        "/assets/chat-started-CtuvxLx2.js",
+        "/assets/index-BgdSIySM.js",
+        "/assets/index-lSkQ2exX.js",
+        "/assets/ai-CG4nNVTR.js",
+        "/assets/util-Lgz8Zzrb.js",
+        "/assets/url-WgB5W7N3.js",
+        "/assets/index-CVMB6G0E.js",
+        "/assets/path-CCr4ODeI.js",
+        "/assets/download-ImbiDP3B.js",
+        "/assets/index-Pq7_krV7.js",
+        "/assets/stripIndents-CUnacsa5.js",
+        "/assets/Markdown-LH1XSzK3.js",
+        "/assets/version-history-BMXrBBXR.js",
+        "/assets/theme-DIf39niU.js",
+        "/assets/classNames-CJx284j8.js",
+        "/assets/index-BL5ZPGCz.js",
+        "/assets/easings-BJhdElVi.js",
+        "/assets/stripe-Clx8L9vB.js",
+        "/assets/withSpinner-DYn_OsYa.js",
+        "/assets/Link-BkDH_qNQ.js",
+        "/assets/deploy.client-BgDaz14K.js",
+        "/assets/UpgradeLink-BXqFIB0_.js",
+        "/assets/team-qvdcqCHy.js",
+        "/assets/config-Cqt2WUnv.js",
+        "/assets/openWithStackblitzAuth-D2IokOsD.js",
+        "/assets/organizations-DbHQ9ocx.js",
+        "/assets/useFreeTrialVariant-dhbLBni5.js",
+        "/assets/growthbook-BdSpEPhz.js",
+        "/assets/SupabaseConfigurationDialog-DYqgAXGG.js",
+        "/assets/Alert-BD8xBNqV.js",
+        "/assets/command-g3E_cfBZ.js",
+        "/assets/index-sqNH-NIg.js",
+        "/assets/support-Cps96KrM.js",
+        "/assets/useQuery--rY_0znH.js",
+        "/assets/QueryClientProvider-Cd6qfU3S.js",
+        "/assets/query-CZtwCbwe.js",
+        "/assets/queryOptions-Bc9ceYwf.js",
+        "/assets/useMutation-BZg5_KGV.js",
+        "/assets/mutation-lnCTZEaI.js",
+        "/assets/csv-E-WKpby8.js",
+        "/assets/useApplications-L_Wx_1s_.js",
+        "/assets/Header-C22NhbbM.js",
+        "/assets/login-DIPe9fnX.js",
+        "/assets/LightRaysCloud-Bh2RowY5.js",
+        "/assets/urls-6rfb9Sza.js",
+        "/assets/LoadingDots-DcPyepct.js",
+        "/assets/oauth-DY84KNt7.js",
+        "/assets/Logo-Dbppg3sF.js",
+        "/assets/Avatar-DVmBm19S.js",
+        "/assets/BaseMenuDropdown-CF10OPCF.js",
+        "/assets/useProjectRename-CHtLO2JO.js",
+        "/assets/animationVariants-FAlk-Sen.js",
+        "/assets/LazyLoadWrapper-D13mCo5d.js",
+        "/assets/formatDistanceToNow-DPJK42R9.js",
+        "/assets/constructNow-Dxk9-Q0M.js",
+        "/assets/format-Do8YnZ7K.js",
+        "/assets/parseISO-B-KUyN6B.js",
+        "/assets/designSystemStepper-Bl5Q-QJo.js",
+        "/assets/useDesignSystemDraft-BuixKI2s.js",
+        "/assets/AccountDisplay-DdaygoV0.js",
+        "/assets/AccountSelectMenu-DvqaQYA6.js",
+        "/assets/DesignSources-BTd4ZPeO.js",
+        "/assets/zod-BrxnJZJV.js",
+        "/assets/index.esm-QfJfZebs.js",
+        "/assets/index-BEwGaUmG.js",
+        "/assets/getDefaultOptions-Ba3lMGe5.js",
+        "/assets/TextArea-shVp_A1x.js",
+        "/assets/init-ref-CRsIlg7O.js",
+        "/assets/ProgressBar-BZ1W-0D3.js",
+        "/assets/IntervalSelector-DvujSow3.js",
+        "/assets/teamPlans-CxQ2gUEU.js",
+        "/assets/ActionMenu-DpC3afwt.js",
+        "/assets/confetti-BbEyDC1F.js",
+        "/assets/confetti.module-B5ZHnF1g.js",
+        "/assets/useDesignSystems-Cw-Z_wXZ.js",
+        "/assets/designSystems-BUjt8vSa.js",
+        "/assets/mutationOptions-D_QORFmn.js",
+        "/assets/index-AG8YWUv_.js",
+        "/assets/menu-DKEDT3Os.js",
+        "/assets/ConfirmationDialog.client-B9o659G-.js",
+        "/assets/Logs.client-D7mWAp3Z.js",
+        "/assets/parse-domain-GtKvYNFc.js",
+        "/assets/Pagination-BnZoBLgO.js",
+        "/assets/usePaginatedData-DpE1Yhnf.js",
+        "/assets/index-Dyz7gnX8.js",
+        "/assets/Prompt-DYIo0wph.js",
+        "/assets/scroll-overflow-mask-CmKwhTOv.js",
+        "/assets/useChatAgent-BFoqHtpd.js",
+        "/assets/agent-BsRRlf3f.js",
+        "/assets/Sheet-DU_WdUSB.js",
+        "/assets/UpgradePlanDialogs-CwZEdirP.js",
+        "/assets/UpdatePlanScreenDialog-olmjLuVb.js",
+        "/assets/subscription-BvLoGmsH.js",
+        "/assets/tokens-stats-YejcObmr.js",
+        "/assets/useSelectedDesignSystem-CCInGYaY.js",
+        "/assets/mcp-known-servers-BH8pN8vC.js",
+        "/assets/mcp-CbL7jnW1.js",
+        "/assets/persistentBanner-Do5ya4ep.js",
+        "/assets/selectors-BExrUoR2.js",
+        "/assets/store-vLQ96HfR.js",
+        "/assets/ConnectToFigmaDialog-CrWElBGq.js",
+        "/assets/useEnsureSkillsLoaded-C6qhDdwP.js",
+        "/assets/skills-BcJPk8iw.js",
+        "/assets/StripeLogo-DsAiD13h.js",
+        "/assets/useTokenRefresh-C7GWsRps.js",
+        "/assets/token-DI-RDZmJ.js",
+        "/assets/useActiveOrganization-CfjppJkf.js",
+        "/assets/DiscordSupportModal-Ufkn8qtE.js",
+        "/assets/AgentSwitchDialog-DuTFPxgu.js",
+        "/assets/utils-BzHXwZtX.js",
+        "/assets/useTrackOnMount-DVr6sIyD.js",
+        "/assets/compare-Br3z3FUS-BEBjJ6tw.js",
+        "/assets/SearchInput-ClTfKHoP.js",
+        "/assets/proctor-D7BFBcaG.js",
+        "/assets/use-reduced-motion-DolzjnZ9.js",
+        "/assets/differenceInDays-CNqSo6zN.js",
+        "/assets/isYesterday-DsuWjGwd.js",
+        "/assets/addDays-LNG2WNQu.js",
+        "/assets/projects-C9hNewr1.js",
+        "/assets/DeleteChatDialogContent-BSBkO5-p.js",
+        "/assets/netlify-Be27AnjZ.js",
+        "/assets/domains-dtho2DK1.js",
+        "/assets/TransferProjectDialogContent-BBSm4DZY.js",
+        "/assets/useDuplicateProject.client-DpQ4HLpA.js",
+        "/assets/sso-Csnt6ewp.js",
+        "/assets/AllProjects-SGFYX_Lu.js",
+        "/assets/FiltersBar-Dc6t-y5b.js",
+        "/assets/useProjectsOwnerContext-CzU6XDCc.js",
+        "/assets/RecentProjects-nJzU_V4l.js",
+        "/assets/useMediaQuery-DHIhoNDC.js",
+        "/assets/useDashboardLayout-D1ppFeWU.js",
+        "/assets/detectBrowser-DHyNj5nQ.js",
+        "/assets/ErrorBoundary-CNKh_c0Q.js",
+        "/assets/LightRays.client-BUGATbWH.js",
+        "/assets/LightRaysCore-Dj-PAwOH.js",
+        "/assets/LightRays.module-BsJYK1KB.js",
+        "/assets/node-CS_RkZHa.js",
+        "/assets/queryClient-a88O_bT-.js",
+        "/assets/infiniteQueryBehavior-Csbvatht.js",
+        "/assets/index.browser-BY1DspcP.js",
+        "/assets/sheetNavigation-DKHiqvdz.js",
+        "/assets/chart-2XlDbnNn.js",
+        "/assets/prepare-body-BFHCIuXw.js",
+        "/assets/client-error-B03JStIJ.js",
+        "/assets/theme-DzLoyN4o.js",
+        "/assets/unpublish-project-CYfmZMjp.js",
+        "/assets/teamTemplates-CUDySbL_.js",
+        "/assets/organizationMembers-6xnc2iYd.js",
+        "/assets/organizations-BO3IHv5d.js",
+        "/assets/useInfiniteQuery-ByYR6g3L.js",
+        "/assets/index-BqR2O37o.js",
+        "/assets/breadcrumbs-DQS5Of8J.js",
+        "/assets/mcp-oauth-listener-CieQvsB9.js",
+        "/assets/usePaymentIntentStatusMessage-oJmXPsS5.js"
+      ],
+      "css": [
+        "/assets/Chat-0qepX-_1.css",
+        "/assets/Empty-scVdpVyl.css",
+        "/assets/Markdown-D4TtTTqj.css",
+        "/assets/LightRaysCloud-_RGYDnNX.css",
+        "/assets/Prompt-BAuldNfg.css",
+        "/assets/LightRays-apN2LHcc.css"
+      ]
+    },
+    "routes/$slug": {
+      "id": "routes/$slug",
+      "parentId": "root",
+      "path": ":slug",
+      "hasAction": false,
+      "hasLoader": true,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasErrorBoundary": false,
+      "module": "/assets/_slug-BBopIpW-.js",
+      "imports": [],
+      "css": []
+    }
+  },
+  "url": "/assets/manifest-112e0e63.js",
+  "version": "112e0e63"
+};
+window.__remixRouteModules = {"root":route0,"routes/_chat":route1,"routes/_chat.~.$slug":route2,"routes/_chat.~.$slug._index":route3};
+
+import("/assets/entry.client-BdbfD7g1.js");</script></body></html><!--$--><script>window.__remixContext.streamController.enqueue("[{\"_1\":2,\"_562\":-5,\"_563\":-5},\"loaderData\",{\"_3\":4,\"_390\":391,\"_516\":517,\"_561\":-5},\"root\",{\"_5\":-7,\"_6\":7,\"_271\":272,\"_280\":281,\"_380\":381,\"_382\":383,\"_69\":384,\"_385\":15,\"_386\":387,\"_388\":389},\"banner\",\"growthbookPayload\",{\"_8\":9,\"_10\":11,\"_267\":268,\"_269\":270},\"status\",200,\"features\",{\"_12\":13,\"_54\":55,\"_56\":57,\"_58\":59,\"_61\":62,\"_100\":101,\"_106\":107,\"_125\":126,\"_162\":163,\"_203\":204,\"_227\":228,\"_248\":249},\"insta-teams\",{\"_14\":15,\"_16\":17},\"defaultValue\",false,\"rules\",[18],{\"_19\":20,\"_21\":22,\"_27\":28,\"_29\":30,\"_31\":32,\"_35\":36,\"_37\":38,\"_39\":40,\"_42\":43,\"_45\":46,\"_47\":48,\"_53\":50},\"id\",\"fr_19g6smq6mtc2b\",\"condition\",{\"_23\":24},\"createdAt\",{\"_25\":26},\"$gt\",\"2026-06-09T09:43\",\"coverage\",1,\"hashAttribute\",\"email\",\"namespace\",[33,34,28],\"ns-19g6smm9ksjuu\",0.95,\"seed\",\"0921cd29-b3b2-4aa9-8816-dd749413bc02\",\"hashVersion\",2,\"variations\",[15,41],true,\"weights\",[44,44],0.5,\"key\",\"insta-teams_june-re-launch\",\"meta\",[49,51],{\"_45\":50},\"0\",{\"_45\":52},\"1\",\"phase\",\"team-aware-switcher\",{\"_14\":15},\"plan-mode-enable\",{\"_14\":15},\"free-tier-experiment-group\",{\"_14\":60},\"OFF\",\"free-trial-popup\",{\"_14\":60,\"_16\":63},[64],{\"_19\":65,\"_21\":66,\"_27\":28,\"_29\":30,\"_79\":80,\"_31\":81,\"_35\":84,\"_37\":38,\"_39\":85,\"_42\":89,\"_45\":92,\"_47\":93,\"_53\":97},\"fr_19g6smnyyo2z4\",{\"_23\":67,\"_69\":70,\"_78\":15},{\"_25\":68},\"2026-04-15T10:00\",\"country\",{\"_71\":72},\"$in\",[73,74,75,76,77],\"US\",\"GB\",\"AU\",\"CA\",\"FR\",\"isPaid\",\"bucketVersion\",3,[33,82,83],0,0.4,\"46716a41-30be-48a1-b7d4-513d31cd78e0\",[60,86,87,88],\"FREE_TRIAL\",\"COUPON_25\",\"COUPON_50\",[90,90,82,91],0.33,0.34,\"free-users_promotions_us-only\",[94,95,96,98],{\"_45\":50},{\"_45\":52},{\"_45\":97},\"2\",{\"_45\":99},\"3\",\"free-tier-min-messages-per-day\",{\"_14\":82,\"_16\":102},[103],{\"_19\":104,\"_105\":80},\"fr_mpx0zzuq\",\"force\",\"anthropic-model-provider\",{\"_14\":108,\"_16\":109},\"anthropic\",[110],{\"_19\":111,\"_27\":28,\"_29\":30,\"_79\":112,\"_35\":113,\"_37\":38,\"_39\":114,\"_42\":117,\"_45\":106,\"_47\":120,\"_53\":124},\"fr_19g6rmpd0xd9h\",6,\"fe53f041-77c0-461e-adb6-11a769a6f071\",[108,115,116],\"bedrock\",\"foundry\",[82,118,119],0.9,0.1,[121,122,123],{\"_45\":50},{\"_45\":52},{\"_45\":97},\"6\",\"glm-5-1-provider\",{\"_14\":127,\"_16\":128},\"baseten\",[129],{\"_19\":130,\"_21\":131,\"_27\":28,\"_29\":30,\"_79\":132,\"_35\":133,\"_37\":38,\"_39\":134,\"_42\":136,\"_45\":139,\"_47\":140,\"_53\":161},\"fr_19g6smqikil4k\",{\"_78\":15},8,\"d8e53bf6-38cb-4a59-9852-e4fa97bd71de\",[127,127,127,127,127,127,127,135,135,135],\"fireworks\",[82,82,119,83,137,82,137,138,119,82],0.05,0.3,\"free-tier-model-provider-harness-2\",[141,143,145,147,149,151,153,155,157,159],{\"_45\":142},\"SH\",{\"_45\":144},\"S2\",{\"_45\":146},\"S3\",{\"_45\":148},\"G-B\",{\"_45\":150},\"G2-B\",{\"_45\":152},\"K-B\",{\"_45\":154},\"G2S-B\",{\"_45\":156},\"G-FW\",{\"_45\":158},\"K-FW\",{\"_45\":160},\"G2-FW\",\"8\",\"standard-model-routing\",{\"_14\":164,\"_16\":167},{\"_165\":166},\"default\",\"claude-sonnet-4-6\",[168,199],{\"_19\":169,\"_21\":170,\"_27\":28,\"_29\":30,\"_79\":132,\"_35\":133,\"_37\":38,\"_39\":171,\"_42\":187,\"_45\":139,\"_47\":188,\"_53\":161},\"fr_19g6smqik6g8r\",{\"_78\":15},[172,175,176,177,179,181,183,184,185,186],{\"_165\":166,\"_173\":174},\"followup\",\"claude-haiku-4-5-20251001\",{\"_165\":166},{\"_165\":166},{\"_165\":178},\"zai-org/GLM-5.1\",{\"_165\":180},\"zai-org/GLM-5.2\",{\"_165\":182},\"moonshotai/Kimi-K2.6\",{\"_165\":180,\"_173\":166},{\"_165\":182},{\"_165\":182},{\"_165\":180},[82,82,119,83,137,82,137,138,119,82],[189,190,191,192,193,194,195,196,197,198],{\"_45\":142},{\"_45\":144},{\"_45\":146},{\"_45\":148},{\"_45\":150},{\"_45\":152},{\"_45\":154},{\"_45\":156},{\"_45\":158},{\"_45\":160},{\"_19\":200,\"_21\":201,\"_105\":202},\"fr_mpyc7gxd\",{\"_78\":15},{\"_165\":166,\"_173\":174},\"max-model-routing\",{\"_14\":205,\"_16\":207},{\"_165\":206},\"claude-opus-4-6\",[208],{\"_19\":209,\"_21\":210,\"_27\":28,\"_29\":19,\"_79\":28,\"_35\":211,\"_37\":38,\"_39\":212,\"_42\":220,\"_45\":221,\"_47\":222,\"_53\":97},\"fr_19g6smq178k71\",{\"_78\":41},\"bba50aff-0371-416f-98b1-d0443415a212\",[213,214,216,218],{\"_165\":206},{\"_165\":215},\"claude-opus-4-7\",{\"_165\":217},\"claude-opus-4-8\",{\"_165\":219},\"claude-fable-5\",[118,137,137,82],\"max-agent-underlying-model\",[223,224,225,226],{\"_45\":50},{\"_45\":52},{\"_45\":97},{\"_45\":99},\"harness\",{\"_14\":229,\"_16\":230},\"v2\",[231],{\"_19\":232,\"_21\":233,\"_27\":28,\"_29\":30,\"_79\":132,\"_35\":133,\"_37\":38,\"_39\":234,\"_42\":236,\"_45\":139,\"_47\":237,\"_53\":161},\"fr_19g6smqikgh25\",{\"_78\":15},[229,229,235,229,235,235,235,229,235,235],\"v3\",[82,82,119,83,137,82,137,138,119,82],[238,239,240,241,242,243,244,245,246,247],{\"_45\":142},{\"_45\":144},{\"_45\":146},{\"_45\":148},{\"_45\":150},{\"_45\":152},{\"_45\":154},{\"_45\":156},{\"_45\":158},{\"_45\":160},\"kimi-k2-6-provider\",{\"_14\":127,\"_16\":250},[251],{\"_19\":252,\"_21\":253,\"_27\":28,\"_29\":30,\"_79\":132,\"_35\":133,\"_37\":38,\"_39\":254,\"_42\":255,\"_45\":139,\"_47\":256,\"_53\":161},\"fr_19g6smqikhr1d\",{\"_78\":15},[127,127,127,127,127,127,127,135,135,135],[82,82,119,83,137,82,137,138,119,82],[257,258,259,260,261,262,263,264,265,266],{\"_45\":142},{\"_45\":144},{\"_45\":146},{\"_45\":148},{\"_45\":150},{\"_45\":152},{\"_45\":154},{\"_45\":156},{\"_45\":158},{\"_45\":160},\"experiments\",[],\"dateUpdated\",\"2026-06-18T14:10:54.863Z\",\"latestReleaseNote\",{\"_19\":273,\"_274\":275,\"_276\":277,\"_278\":279},\"53ba92b209ed181f\",\"title\",\"May 23 - 29\",\"url\",\"https://support.bolt.new/release-notes#may-23-29\",\"publishedAt\",\"2026-06-02T07:00:50.000Z\",\"user\",{\"_282\":283,\"_284\":-5,\"_285\":15,\"_286\":41,\"_287\":-5,\"_23\":288,\"_289\":82,\"_290\":-5,\"_30\":291,\"_292\":293,\"_294\":-5,\"_295\":296,\"_303\":304,\"_337\":15,\"_338\":15,\"_339\":-5,\"_19\":340,\"_341\":342,\"_343\":-5,\"_344\":-5,\"_345\":82,\"_346\":347,\"_348\":82,\"_349\":350,\"_353\":82,\"_354\":355,\"_356\":-5,\"_357\":15,\"_358\":-5,\"_359\":15,\"_360\":361,\"_362\":82,\"_300\":363,\"_364\":-5,\"_365\":-5,\"_366\":367,\"_368\":369,\"_370\":-5,\"_371\":372,\"_374\":375},\"avatar\",\"https://stackblitz.com/avatars/T/332.svg\",\"bio\",\"canPurchaseDomain\",\"canSubscribe\",\"churnkeyAuthKey\",\"2026-06-18T13:37:48.166Z\",\"currentPlanTier\",\"defaultOrganization\",\"ts9500198@gmail.com\",\"expirableBoltTokenPurchases\",[],\"externalAccount\",\"externalAccounts\",[297],{\"_298\":299,\"_300\":-5,\"_301\":-5,\"_302\":15},\"provider\",\"google\",\"username\",\"uri\",\"needsReauthorization\",\"featureFlags\",{\"_305\":15,\"_306\":15,\"_307\":15,\"_308\":41,\"_309\":15,\"_310\":15,\"_311\":15,\"_312\":15,\"_313\":41,\"_314\":41,\"_315\":15,\"_316\":15,\"_317\":41,\"_318\":15,\"_319\":41,\"_320\":41,\"_321\":41,\"_322\":-7,\"_323\":41,\"_324\":-7,\"_325\":15,\"_326\":15,\"_327\":41,\"_328\":15,\"_329\":41,\"_330\":41,\"_331\":15,\"_332\":15,\"_333\":41,\"_334\":41,\"_335\":41,\"_336\":-7},\"experimentalNode\",\"previewTunneling\",\"liveProjectSafeDelete\",\"freeDomainPromo\",\"hackathon\",\"debugger\",\"boltDevtools\",\"browserTools\",\"figmaFrameImport\",\"teamTemplates\",\"importURL\",\"userSkills\",\"mcpServers\",\"jiraIntegration\",\"agentImageGeneration\",\"collaborationV2\",\"designSystems\",\"prototypeHandoff\",\"tokenLedgerNoMigration\",\"teamsSetupRedesign\",\"usageBasedBilling\",\"ossModels\",\"sentimentCapture\",\"messageQueue\",\"blockNewV1Projects\",\"enhancePromptQs\",\"cancellationFlowV2\",\"v3Harness\",\"tokenLedger\",\"codeStorage\",\"proctor\",\"wsPush\",\"freeDomainPromoEligible\",\"freeDomainPromoUsed\",\"githubAppInstallation\",\"10662965\",\"kind\",\"USER\",\"location\",\"membership\",\"membershipLevel\",\"name\",\"Tamilselvi P\",\"nextMembershipLevel\",\"onboardingSurveyResponse\",{\"_8\":351,\"_352\":-5},\"viewed\",\"surveyVersion\",\"planType\",\"roles\",[],\"site\",\"ssoRestricted\",\"stripeCustomerId\",\"teamsPlan\",\"tokenAllocations\",[],\"totalBoltTokenPurchases\",\"ts9500198\",\"wcAPIMembership\",\"wcAPIStripeAccount\",\"organizations\",[],\"organizationInvites\",[],\"activeOrganizationId\",\"surveys\",{\"_373\":351},\"onboarding\",\"settings\",{\"_376\":377},\"featurePreviews\",{\"_378\":15,\"_379\":15},\"reasoning\",\"imageGeneration\",\"token\",\"1XDyqkKXW77cpV2LX4iEa5pGyqNvztl04yz_d3Gg3DI\",\"serverTime\",\"2026-06-18T14:21:55.005Z\",\"IN\",\"isMobileExperience\",\"swk\",\"ta1kDK49qdEDEfd8KYxI37mW0GPkLKn1\",\"gbk\",\"sdk-ye5YC6vB6I5SoRX\",\"routes/_chat\",{\"_280\":392,\"_405\":406,\"_453\":454},{\"_282\":283,\"_284\":-5,\"_285\":15,\"_286\":41,\"_287\":-5,\"_23\":288,\"_289\":82,\"_290\":-5,\"_30\":291,\"_292\":393,\"_294\":-5,\"_295\":394,\"_303\":396,\"_337\":15,\"_338\":15,\"_339\":-5,\"_19\":340,\"_341\":342,\"_343\":-5,\"_344\":-5,\"_345\":82,\"_346\":347,\"_348\":82,\"_349\":397,\"_353\":82,\"_354\":398,\"_356\":-5,\"_357\":15,\"_358\":-5,\"_359\":15,\"_360\":399,\"_362\":82,\"_300\":363,\"_364\":-5,\"_365\":-5,\"_366\":400,\"_368\":401,\"_370\":-5,\"_371\":402,\"_374\":403},[],[395],{\"_298\":299,\"_300\":-5,\"_301\":-5,\"_302\":15},{\"_305\":15,\"_306\":15,\"_307\":15,\"_308\":41,\"_309\":15,\"_310\":15,\"_311\":15,\"_312\":15,\"_313\":41,\"_314\":41,\"_315\":15,\"_316\":15,\"_317\":41,\"_318\":15,\"_319\":41,\"_320\":41,\"_321\":41,\"_323\":41,\"_325\":15,\"_326\":15,\"_327\":41,\"_328\":15,\"_329\":41,\"_330\":41,\"_331\":15,\"_332\":15,\"_333\":41,\"_334\":41,\"_335\":41},{\"_8\":351,\"_352\":-5},[],[],[],[],{\"_373\":351},{\"_376\":404},{\"_378\":15,\"_379\":15},\"tokenStats\",{\"_407\":-5,\"_408\":409,\"_410\":411,\"_412\":413,\"_416\":417,\"_423\":424,\"_425\":426,\"_427\":428,\"_436\":437,\"_438\":439,\"_440\":409,\"_441\":409,\"_442\":82,\"_443\":82,\"_444\":445,\"_451\":452},\"billingPeriod\",\"maxPerDay\",300000,\"maxPerMonth\",1000000,\"regularTokens\",{\"_414\":411,\"_415\":409},\"available\",\"used\",\"regularTokenBreakdown\",[418],{\"_419\":420,\"_414\":411,\"_415\":409,\"_421\":422},\"expiresOn\",1782863999999,\"type\",\"active-month\",\"rewardTokens\",{\"_415\":82,\"_414\":82},\"rewardTokenBreakdown\",[],\"nextTier\",{\"_429\":28,\"_430\":431,\"_421\":435},\"level\",\"limits\",{\"_432\":433,\"_434\":433},\"perDay\",10000000,\"perMonth\",\"pro\",\"overflow\",{\"_414\":82,\"_415\":82},\"purchased\",{\"_414\":82,\"_415\":82},\"totalThisMonth\",\"totalToday\",\"totalThisMonthSonnet46\",\"totalTodaySonnet46\",\"referralTokens\",{\"_446\":447,\"_449\":450},\"free\",{\"_414\":82,\"_448\":82,\"_415\":82},\"rewardCount\",\"paid\",{\"_414\":82,\"_448\":82,\"_415\":82},\"specialTokens\",{\"_414\":82,\"_415\":82},\"publicDesignSystems\",[455,470,479,488,498,507],{\"_19\":456,\"_346\":457,\"_458\":459,\"_460\":461},\"e560d0e7-4fba-4857-a197-a03f50115e72\",\"Chakra\",\"logoUrl\",\"/api/design-systems/e560d0e7-4fba-4857-a197-a03f50115e72/files/logo.webp\",\"publicMetadata\",{\"_421\":462,\"_463\":464},\"open-source\",\"prompts\",[465],{\"_466\":467,\"_468\":469},\"text\",\"Build a movie streaming web app\",\"replayId\",\"abe042b0-1514-4f5f-999c-47611556dd5a\",{\"_19\":471,\"_346\":472,\"_458\":473,\"_460\":474},\"c780062a-25f0-4a60-bdaf-c5b27da476fb\",\"Material UI\",\"/api/design-systems/c780062a-25f0-4a60-bdaf-c5b27da476fb/files/logo.webp\",{\"_421\":462,\"_463\":475},[476],{\"_466\":477,\"_468\":478},\"Build a Google Drive dashboard\",\"cf113b81-bbe3-4168-b53f-7fa2696bceeb\",{\"_19\":480,\"_346\":481,\"_458\":482,\"_460\":483},\"24db67f1-2979-4ee4-8881-1cf620ecf1e9\",\"Shadcn\",\"/api/design-systems/24db67f1-2979-4ee4-8881-1cf620ecf1e9/files/logo.webp\",{\"_421\":462,\"_463\":484},[485],{\"_466\":486,\"_468\":487},\"Build an appointment booking landing page\",\"eb619f11-6227-41d2-a63e-f34d2f723546\",{\"_19\":489,\"_346\":490,\"_458\":491,\"_460\":492},\"8c0d5ecc-f2f4-486d-baee-8d50d61280ea\",\"Washington Post\",\"/api/design-systems/8c0d5ecc-f2f4-486d-baee-8d50d61280ea/files/logo.webp\",{\"_421\":493,\"_463\":494},\"corporate\",[495],{\"_466\":496,\"_468\":497},\"Build a news blog\",\"2f69f91d-24f2-452b-8619-f8a4c29d1889\",{\"_19\":499,\"_346\":500,\"_458\":501,\"_460\":502},\"c2cae65c-e390-4bba-989e-4ddf6f0be5ca\",\"AWS Cloudscape\",\"/api/design-systems/c2cae65c-e390-4bba-989e-4ddf6f0be5ca/files/logo.webp\",{\"_421\":493,\"_463\":503},[504],{\"_466\":505,\"_468\":506},\"Build a management dashboard for a database service\",\"a63d181f-7693-4862-b1c8-ad8f7244c7bb\",{\"_19\":508,\"_346\":509,\"_458\":510,\"_460\":511},\"96de9aa8-2543-4658-aef6-abda7df52e2f\",\"Porsche\",\"/api/design-systems/96de9aa8-2543-4658-aef6-abda7df52e2f/files/logo.webp\",{\"_421\":493,\"_463\":512},[513],{\"_466\":514,\"_468\":515},\"Build a landing page for the Porsche GT3 RS\",\"68fab858-6204-4f09-99b9-8371d504df2e\",\"routes/_chat.~.$slug\",{\"_518\":-7,\"_519\":520,\"_521\":522,\"_320\":41,\"_523\":524,\"_552\":553,\"_557\":558,\"_559\":560},\"github\",\"slug\",\"sb1-vgjp7avf\",\"projectId\",\"68007033\",\"projectAccess\",{\"_525\":41,\"_526\":41,\"_527\":41,\"_528\":41,\"_529\":41,\"_530\":15,\"_531\":41,\"_532\":41,\"_533\":41,\"_534\":41,\"_535\":41,\"_536\":41,\"_537\":15,\"_538\":15,\"_539\":15,\"_540\":41,\"_541\":15,\"_542\":41,\"_543\":544,\"_550\":15,\"_551\":15},\"canAdministrate\",\"canChangeVisibility\",\"canEdit\",\"canFork\",\"canForkToPersonal\",\"canHostWithoutBadge\",\"canMakePrivate\",\"canManage\",\"canShare\",\"canTransfer\",\"canUpdateSettings\",\"canUploadFiles\",\"canUseCorsProxy\",\"canUseLocalhostAccess\",\"canUsePaidFeatures\",\"canView\",\"commercial\",\"currentUserIsOwner\",\"forkTargets\",[545],{\"_546\":547,\"_165\":41,\"_548\":549},\"action\",\"fork\",\"target\",{\"_282\":283,\"_341\":342,\"_346\":363,\"_298\":-5,\"_519\":363},\"localhostAccessEnabled\",\"userIsParticipant\",\"projectInfo\",{\"_554\":555,\"_19\":522,\"_519\":520,\"_274\":556},\"description\",\"Starter project for Node.js, a JavaScript runtime built on Chrome's V8 JavaScript engine.\",\"Cyber Security Agency Website\",\"chatAgent\",\"claude-code\",\"chatModel\",\"standard\",\"routes/_chat.~.$slug._index\",\"actionData\",\"errors\"]\n");</script><!--$--><script>window.__remixContext.streamController.close();</script><!--/$--><!--/$-->
